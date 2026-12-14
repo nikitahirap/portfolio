@@ -5,7 +5,7 @@
    import './skills.css'
 ------------------------------------------------------------------- */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import "./skill.css";
+import "./Skill.css";
 export const SKILLS = [
   {
     code: "LANG",

@@ -1,0 +1,1037 @@
+/* =========================================================
+   ABOUT — pinned story around a CRT portal (site theme)
+========================================================= */
+.ab {
+     --ab-bg: var(--bg-dark, #140a11);
+     --ab-cream: var(--cream, #f6e4c2);
+     --ab-yellow: var(--yellow, #ffd23f);
+     --ab-ink: var(--ink, #140904);
+     --ab-pink: #ff7dbe;
+     --ab-green: #7dff8a;
+     --ab-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+     --orb: min(46svh, 32vw);
+
+     position: relative;
+     background: var(--ab-bg);
+     color: var(--ab-cream);
+}
+
+.ab__anchor {
+     position: absolute;
+     left: 0;
+     width: 1px;
+     height: 1px;
+     pointer-events: none;
+}
+
+.ab__stage {
+     position: sticky;
+     top: 0;
+     height: 100vh;
+     height: 100svh;
+     overflow: hidden;
+     isolation: isolate;
+}
+
+/* vignette */
+.ab__stage::after {
+     content: "";
+     position: absolute;
+     inset: 0;
+     z-index: 4;
+     pointer-events: none;
+     background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.65));
+}
+
+/* ---------- background: haze + stars ---------- */
+.ab__bg {
+     position: absolute;
+     inset: 0;
+     z-index: 0;
+     background:
+          radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.5), transparent),
+          radial-gradient(1px 1px at 70% 20%, rgba(255, 255, 255, 0.4), transparent),
+          radial-gradient(1px 1px at 85% 75%, rgba(255, 255, 255, 0.4), transparent),
+          radial-gradient(1px 1px at 35% 80%, rgba(255, 255, 255, 0.35), transparent),
+          radial-gradient(ellipse 40% 45% at 50% 50%, rgba(255, 125, 190, 0.22), transparent 70%),
+          radial-gradient(ellipse 50% 40% at 15% 85%, rgba(138, 42, 94, 0.35), transparent 70%),
+          radial-gradient(ellipse 45% 40% at 90% 10%, rgba(229, 83, 31, 0.12), transparent 70%),
+          var(--ab-bg);
+}
+
+/* slow swirl behind the portal */
+.ab__swirl {
+     position: absolute;
+     left: 50%;
+     top: 50%;
+     z-index: 1;
+     width: calc(var(--orb) * 2.1);
+     aspect-ratio: 1;
+     margin: calc(var(--orb) * -1.05) 0 0 calc(var(--orb) * -1.05);
+     border-radius: 50%;
+     background: conic-gradient(from 0deg,
+               transparent 0deg,
+               rgba(255, 125, 190, 0.28) 40deg,
+               transparent 90deg,
+               rgba(246, 228, 194, 0.16) 160deg,
+               transparent 220deg,
+               rgba(138, 42, 94, 0.4) 290deg,
+               transparent 360deg);
+     filter: blur(28px);
+     -webkit-mask: radial-gradient(closest-side, transparent 38%, #000 52%, transparent 100%);
+     mask: radial-gradient(closest-side, transparent 38%, #000 52%, transparent 100%);
+     animation: ab-spin 40s linear infinite;
+}
+
+/* ---------- frame + corners ---------- */
+.ab__frame {
+     position: absolute;
+     inset: clamp(10px, 1.4vw, 20px);
+     z-index: 5;
+     border: 1px solid rgba(246, 228, 194, 0.08);
+     border-radius: 22px;
+     pointer-events: none;
+}
+
+.ab__frame i {
+     position: absolute;
+     width: 18px;
+     height: 18px;
+     border: 0 solid var(--ab-yellow);
+}
+
+.ab__frame i:nth-child(1) {
+     left: -1px;
+     top: -1px;
+     border-width: 2px 0 0 2px;
+     border-top-left-radius: 22px;
+}
+
+.ab__frame i:nth-child(2) {
+     right: -1px;
+     top: -1px;
+     border-width: 2px 2px 0 0;
+     border-top-right-radius: 22px;
+}
+
+.ab__frame i:nth-child(3) {
+     left: -1px;
+     bottom: -1px;
+     border-width: 0 0 2px 2px;
+     border-bottom-left-radius: 22px;
+}
+
+.ab__frame i:nth-child(4) {
+     right: -1px;
+     bottom: -1px;
+     border-width: 0 2px 2px 0;
+     border-bottom-right-radius: 22px;
+}
+
+/* ---------- top chapter label ---------- */
+.ab__top {
+     position: absolute;
+     z-index: 6;
+     top: clamp(22px, 3.4svh, 38px);
+     left: 50%;
+     transform: translateX(-50%);
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 6px;
+}
+
+.ab__spark {
+     font-size: 10px;
+     line-height: 1;
+     color: var(--ab-pink);
+     text-shadow: 0 0 8px var(--ab-pink);
+}
+
+.ab__label {
+     display: flex;
+     align-items: center;
+     gap: 14px;
+     min-width: 12ch;
+     justify-content: center;
+     font: 700 11px/1 var(--ab-mono);
+     letter-spacing: 0.22em;
+     color: var(--ab-cream);
+     white-space: nowrap;
+}
+
+.ab__label::before,
+.ab__label::after {
+     content: "";
+     width: 16vw;
+     height: 1px;
+     background: linear-gradient(90deg, transparent, rgba(246, 228, 194, 0.3));
+}
+
+.ab__label::after {
+     background: linear-gradient(90deg, rgba(246, 228, 194, 0.3), transparent);
+}
+
+/* ---------- portal ---------- */
+.ab__orb-wrap {
+     position: absolute;
+     left: 50%;
+     top: 50%;
+     z-index: 2;
+     width: var(--orb);
+     aspect-ratio: 1;
+     transform: translate(-50%, -50%);
+     perspective: 900px;
+}
+
+.ab__orb {
+     position: relative;
+     width: 100%;
+     height: 100%;
+     transform-style: preserve-3d;
+}
+
+.ab__ticks {
+     position: absolute;
+     inset: -11%;
+     border-radius: 50%;
+     background: repeating-conic-gradient(rgba(246, 228, 194, 0.45) 0 0.6deg, transparent 0.6deg 4deg);
+     -webkit-mask: radial-gradient(closest-side, transparent 91%, #000 92%, #000 97%, transparent 98%);
+     mask: radial-gradient(closest-side, transparent 91%, #000 92%, #000 97%, transparent 98%);
+     animation: ab-spin 60s linear infinite reverse;
+}
+
+.ab__arc {
+     --p: 0;
+     position: absolute;
+     inset: -6%;
+     border-radius: 50%;
+     background: conic-gradient(from -90deg, var(--ab-yellow) calc(var(--p) * 360deg), rgba(246, 228, 194, 0.08) 0);
+     -webkit-mask: radial-gradient(closest-side, transparent 95%, #000 96%, #000 99%, transparent 100%);
+     mask: radial-gradient(closest-side, transparent 95%, #000 96%, #000 99%, transparent 100%);
+     filter: drop-shadow(0 0 6px var(--ab-yellow));
+}
+
+.ab__disc {
+     position: absolute;
+     inset: 0;
+     overflow: hidden;
+     border-radius: 50%;
+     background: #0d050b;
+     box-shadow:
+          0 0 0 6px #241020,
+          0 0 0 8px rgba(246, 228, 194, 0.22),
+          0 0 70px rgba(255, 125, 190, 0.35),
+          0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* CRT scanlines + glass highlight */
+.ab__disc::after {
+     content: "";
+     position: absolute;
+     inset: 0;
+     pointer-events: none;
+     border-radius: 50%;
+     background:
+          repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 3px),
+          radial-gradient(ellipse at 30% 22%, rgba(255, 235, 246, 0.25), transparent 40%),
+          radial-gradient(circle at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.55));
+}
+
+.ab__disc canvas {
+     display: block;
+     width: 100%;
+     height: 100%;
+}
+
+/* ---------- chapters layout ---------- */
+.ab__chapters {
+     position: absolute;
+     inset: 0;
+     z-index: 3;
+}
+
+.ab__ch {
+     position: absolute;
+     inset: 0;
+     display: grid;
+     grid-template-columns: 1fr var(--orb) 1fr;
+     column-gap: clamp(24px, 4vw, 70px);
+     align-items: center;
+     padding: 15svh clamp(24px, 4vw, 64px) 13svh;
+     visibility: hidden;
+     opacity: 0;
+}
+
+.ab__ch>* {
+     grid-row: 1;
+     min-width: 0;
+}
+
+/* ---------- big display words ---------- */
+.ab__big {
+     margin: 0;
+     font-family: var(--font-title);
+     font-weight: 400;
+     font-size: clamp(44px, 6.2vw, 128px);
+     line-height: 0.9;
+     text-transform: uppercase;
+     white-space: nowrap;
+     color: var(--ab-yellow);
+     -webkit-text-stroke: 0.03em var(--ab-ink);
+     paint-order: stroke fill;
+     text-shadow: 0.03em 0.04em 0 #e5531f, 0.06em 0.08em 0 #000;
+}
+
+.ab__big em {
+     font-style: normal;
+     font-size: 0.5em;
+     vertical-align: middle;
+     color: var(--ab-pink);
+     -webkit-text-stroke: 0;
+     text-shadow: 0 0 14px var(--ab-pink);
+}
+
+/* intro */
+.ab__ch--intro .ab__big--l {
+     grid-column: 1;
+     justify-self: end;
+     color: var(--ab-cream);
+}
+
+.ab__ch--intro .ab__big--r {
+     grid-column: 3;
+     justify-self: start;
+}
+
+.ab__scroll {
+     position: absolute;
+     left: 50%;
+     top: calc(50% + var(--orb) / 2 + 5svh);
+     margin: 0;
+     transform: translateX(-50%);
+     font: 500 10px/1 var(--ab-mono);
+     letter-spacing: 0.24em;
+     text-transform: uppercase;
+     text-align: center;
+     color: rgba(246, 228, 194, 0.65);
+     white-space: nowrap;
+}
+
+.ab__scroll span {
+     display: block;
+     margin-top: 8px;
+     color: var(--ab-yellow);
+     animation: ab-bob 1.6s ease-in-out infinite;
+}
+
+/* story: words light up */
+.ab__story {
+     margin: 0;
+     max-width: 22ch;
+     font: 500 clamp(18px, 1.7vw, 30px) / 1.28 var(--font-ui);
+     color: var(--ab-cream);
+}
+
+.ab__story--a {
+     grid-column: 1;
+     align-self: start;
+}
+
+.ab__story--b {
+     grid-column: 3;
+     align-self: end;
+}
+
+.w {
+     opacity: 0.18;
+     transition: opacity 0.35s ease, color 0.35s ease;
+}
+
+.w.on {
+     opacity: 1;
+}
+
+/* statement */
+.ab__statement {
+     grid-column: 1 / -1;
+     z-index: 1;
+     margin: 0;
+     text-align: center;
+     font-family: var(--font-title);
+     font-weight: 400;
+     font-size: clamp(36px, 5vw, 98px);
+     line-height: 1;
+     text-transform: uppercase;
+     -webkit-text-stroke: 0.03em var(--ab-ink);
+     paint-order: stroke fill;
+     text-shadow: 0.03em 0.04em 0 #e5531f, 0.06em 0.08em 0 #000;
+}
+
+.ab__statement>span {
+     display: block;
+}
+
+.ab__st-1 {
+     color: var(--ab-cream);
+}
+
+.ab__st-2 {
+     color: var(--ab-yellow);
+}
+
+.ab__statement .w {
+     opacity: 0.25;
+}
+
+.ab__statement .w.on {
+     opacity: 1;
+}
+
+/* skills / capabilities */
+.ab__cap--l {
+     grid-column: 1;
+}
+
+.ab__cap--r {
+     grid-column: 3;
+     text-align: right;
+}
+
+.ab__tag {
+     margin: 0 0 10px;
+     font: 500 10px/1 var(--ab-mono);
+     letter-spacing: 0.14em;
+     text-transform: uppercase;
+     color: rgba(246, 228, 194, 0.55);
+}
+
+.ab__cap-title {
+     margin: 0 0 18px;
+     font-family: var(--font-title);
+     font-weight: 400;
+     font-size: clamp(32px, 3.6vw, 66px);
+     line-height: 0.95;
+     text-transform: uppercase;
+     color: var(--ab-yellow);
+     -webkit-text-stroke: 0.03em var(--ab-ink);
+     paint-order: stroke fill;
+     text-shadow: 0.03em 0.04em 0 #e5531f;
+}
+
+.ab__cap--r .ab__cap-title {
+     color: var(--ab-cream);
+}
+
+.ab__list {
+     margin: 0;
+     padding: 0;
+     list-style: none;
+}
+
+.ab__list li {
+     padding: 10px 0;
+     border-top: 1px solid rgba(246, 228, 194, 0.14);
+     font: 500 clamp(14px, 1.05vw, 18px) / 1.2 var(--font-ui);
+     color: var(--ab-cream);
+     transition: color 0.25s, padding 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.ab__cap--l .ab__list li:hover {
+     padding-left: 10px;
+     color: var(--ab-yellow);
+}
+
+.ab__cap--r .ab__list li:hover {
+     padding-right: 10px;
+     color: var(--ab-yellow);
+}
+
+/* episodes: facts + timeline table */
+.ab__facts {
+     grid-column: 1;
+     display: grid;
+     grid-template-columns: repeat(2, minmax(0, 1fr));
+     gap: 10px;
+     margin: 0;
+}
+
+.ab__facts div {
+     padding: 14px 16px;
+     border-radius: 14px;
+     background: linear-gradient(160deg, rgba(42, 37, 34, 0.85), rgba(23, 20, 18, 0.85));
+     box-shadow: 0 0 0 1px rgba(246, 228, 194, 0.1);
+     backdrop-filter: blur(6px);
+}
+
+.ab__facts dt {
+     margin-bottom: 6px;
+     font: 800 10px/1 var(--ab-mono);
+     letter-spacing: 0.12em;
+     text-transform: uppercase;
+     color: var(--ab-green);
+}
+
+.ab__facts dd {
+     margin: 0;
+     font: 700 15px/1.3 var(--font-ui);
+     color: var(--ab-cream);
+}
+
+.ab__eps {
+     grid-column: 3;
+     margin: 0;
+     padding: 0;
+     list-style: none;
+}
+
+.ab__eps li {
+     display: grid;
+     grid-template-columns: auto 1fr auto;
+     align-items: baseline;
+     gap: 14px;
+     padding: 11px 12px;
+     border-top: 1px solid rgba(246, 228, 194, 0.14);
+     border-radius: 6px;
+     cursor: default;
+     transition: background 0.25s;
+}
+
+.ab__eps li:last-child {
+     border-bottom: 1px solid rgba(246, 228, 194, 0.14);
+}
+
+.ab__eps li:hover {
+     background: rgba(255, 210, 63, 0.1);
+}
+
+.ab__ep-n {
+     font: 700 11px/1 var(--ab-mono);
+     color: var(--ab-green);
+     text-shadow: 0 0 6px #2bff57;
+}
+
+.ab__ep-t {
+     font: 600 clamp(14px, 1.05vw, 17px) / 1.2 var(--font-ui);
+     color: var(--ab-cream);
+     transition: color 0.25s;
+}
+
+.ab__eps li:hover .ab__ep-t {
+     color: var(--ab-yellow);
+}
+
+.ab__ep-w {
+     font: 700 11px/1 var(--ab-mono);
+     color: var(--ab-yellow);
+}
+
+.ab__ep-x {
+     grid-column: 1 / -1;
+     max-height: 0;
+     margin: 0;
+     overflow: hidden;
+     font: 500 13px/1.5 var(--font-ui);
+     color: #e9d8c0;
+     transition: max-height 0.45s ease;
+}
+
+.ab__eps li:hover .ab__ep-x {
+     max-height: 7em;
+}
+
+/* contact / where */
+.ab__where--l {
+     grid-column: 1;
+}
+
+.ab__where--r {
+     grid-column: 3;
+}
+
+.ab__where .ab__big {
+     font-size: clamp(44px, 6vw, 120px);
+}
+
+.ab__where--l .ab__big {
+     color: var(--ab-cream);
+}
+
+.ab__where-name {
+     margin: 16px 0 8px;
+     font-family: var(--font-title);
+     font-weight: 400;
+     font-size: clamp(18px, 1.5vw, 26px);
+     text-transform: uppercase;
+     color: var(--ab-cream);
+}
+
+.ab__where-text {
+     max-width: 36ch;
+     margin: 0 0 18px;
+     font: 500 clamp(14px, 1.1vw, 18px) / 1.5 var(--font-ui);
+     color: #e9d8c0;
+}
+
+.ab__data {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+     gap: 0;
+     margin: 0;
+     border-top: 1px solid rgba(246, 228, 194, 0.2);
+}
+
+.ab__data div {
+     padding: 10px 10px 0 0;
+     border-left: 1px solid rgba(246, 228, 194, 0.12);
+     padding-left: 10px;
+}
+
+.ab__data div:first-child {
+     border-left: 0;
+     padding-left: 0;
+}
+
+.ab__data dt {
+     margin-bottom: 6px;
+     font: 500 9px/1 var(--ab-mono);
+     letter-spacing: 0.12em;
+     color: rgba(246, 228, 194, 0.55);
+}
+
+.ab__data dd {
+     margin: 0;
+     font: 600 12px/1 var(--ab-mono);
+     color: var(--ab-cream);
+     font-variant-numeric: tabular-nums;
+}
+
+.ab__hl {
+     color: var(--ab-yellow) !important;
+}
+
+.ab__ctas {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 12px;
+}
+
+.ab__btn {
+     padding: 13px 24px;
+     border: 2px solid var(--ab-cream);
+     border-radius: 99px;
+     font: 800 14px/1 var(--font-ui);
+     letter-spacing: 0.03em;
+     color: var(--ab-cream);
+     text-decoration: none;
+     transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3), background 0.2s, color 0.2s;
+}
+
+.ab__btn:hover {
+     transform: translateY(-4px) rotate(-1deg);
+}
+
+.ab__btn:focus-visible {
+     outline: 2px solid var(--ab-pink);
+     outline-offset: 3px;
+}
+
+.ab__btn--main {
+     border-color: var(--ab-yellow);
+     background: var(--ab-yellow);
+     color: #140904;
+     box-shadow: 0 5px 0 #e5531f;
+}
+
+/* ---------- bottom-left meter ---------- */
+.ab__meter {
+     position: absolute;
+     z-index: 6;
+     left: clamp(24px, 2.6vw, 44px);
+     bottom: clamp(22px, 3.6svh, 40px);
+     display: flex;
+     flex-direction: column;
+     gap: 6px;
+     font-family: var(--ab-mono);
+}
+
+.ab__meter b {
+     font-size: 13px;
+     font-weight: 700;
+     color: var(--ab-yellow);
+     font-variant-numeric: tabular-nums;
+}
+
+.ab__meter small {
+     font-size: 9px;
+     letter-spacing: 0.14em;
+     color: rgba(246, 228, 194, 0.55);
+}
+
+.ab__meter em {
+     font-style: normal;
+     color: var(--ab-cream);
+}
+
+/* ---------- keyframes ---------- */
+@keyframes ab-spin {
+     to {
+          transform: rotate(360deg);
+     }
+}
+
+@keyframes ab-bob {
+     50% {
+          transform: translateY(4px);
+     }
+}
+
+/* ---------- tablet / mobile ---------- */
+@media (max-width: 860px) {
+     .ab {
+          --orb: min(58vw, 32svh);
+     }
+
+     .ab__ch {
+          grid-template-columns: 1fr;
+          grid-template-rows: 1fr var(--orb) 1fr;
+          row-gap: 4svh;
+          padding: 11svh 6vw 9svh;
+     }
+
+     .ab__ch>* {
+          grid-column: 1 !important;
+          text-align: center;
+          justify-self: center !important;
+     }
+
+     .ab__ch--intro .ab__big--l,
+     .ab__story--a,
+     .ab__cap--l,
+     .ab__facts,
+     .ab__where--l {
+          grid-row: 1;
+          align-self: end;
+     }
+
+     .ab__ch--intro .ab__big--r,
+     .ab__story--b,
+     .ab__cap--r,
+     .ab__eps,
+     .ab__where--r {
+          grid-row: 3;
+          align-self: start;
+     }
+
+     .ab__statement {
+          grid-row: 1 / -1;
+          align-self: center;
+     }
+
+     .ab__big {
+          font-size: clamp(36px, 12vw, 64px);
+     }
+
+     .ab__story {
+          max-width: 30ch;
+          font-size: clamp(15px, 4.4vw, 20px);
+     }
+
+     .ab__cap--r {
+          text-align: center;
+     }
+
+     .ab__list li {
+          padding: 6px 0;
+          font-size: 14px;
+     }
+
+     .ab__cap-title {
+          margin-bottom: 8px;
+     }
+
+     .ab__facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 6px;
+     }
+
+     .ab__facts div {
+          padding: 8px 10px;
+     }
+
+     .ab__eps li {
+          padding: 8px 6px;
+     }
+
+     .ab__eps li:nth-child(n + 5),
+     .ab__where-name,
+     .ab__data div:not(:last-child) {
+          display: none;
+     }
+
+     .ab__data {
+          justify-items: center;
+          border-top: 0;
+     }
+
+     .ab__where-text {
+          margin: 8px auto 12px;
+     }
+
+     .ab__ctas {
+          justify-content: center;
+     }
+
+     .ab__label::before,
+     .ab__label::after {
+          width: 10vw;
+     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+     .ab__swirl,
+     .ab__ticks,
+     .ab__scroll span {
+          animation: none;
+     }
+
+     .w {
+          transition: none;
+     }
+}
+
+/* =========================================================
+   FIXES: big words never cut off + AI agent bubble
+========================================================= */
+.ab {
+     --orb: min(40svh, 28vw);
+}
+
+/* big words wrap and get shrunk by JS instead of running off screen */
+.ab__big {
+     max-width: 100%;
+     white-space: normal;
+     overflow-wrap: normal;
+     text-wrap: balance;
+     font-size: clamp(40px, 5.2vw, 112px);
+}
+
+.ab__ch--intro .ab__big--l {
+     text-align: right;
+}
+
+.ab__ch--intro .ab__big--r {
+     text-align: left;
+}
+
+.ab__ch--intro {
+     padding-bottom: 26svh;
+     /* room for the agent bubble */
+}
+
+/* ---------- AI agent bubble ---------- */
+.ab__agent {
+     position: absolute;
+     left: 50%;
+     top: calc(50% + var(--orb) / 2 + 3.5svh);
+     width: min(640px, 88vw);
+     margin-left: calc(min(640px, 88vw) / -2);
+     padding: 12px 16px 12px;
+     border-radius: 16px;
+     background: rgba(20, 8, 16, 0.72);
+     border: 1px solid rgba(255, 125, 190, 0.35);
+     box-shadow:
+          0 18px 40px rgba(0, 0, 0, 0.45),
+          0 0 30px rgba(255, 125, 190, 0.15);
+     backdrop-filter: blur(10px);
+     text-align: left;
+}
+
+.ab__agent-head {
+     display: flex;
+     align-items: center;
+     gap: 8px;
+     margin-bottom: 8px;
+     font: 700 10px/1 var(--ab-mono);
+     letter-spacing: 0.14em;
+     text-transform: uppercase;
+     color: var(--ab-pink);
+}
+
+.ab__agent-head i {
+     width: 7px;
+     height: 7px;
+     border-radius: 50%;
+     background: var(--ab-green);
+     box-shadow: 0 0 8px var(--ab-green);
+}
+
+.ab__agent-head b {
+     font-weight: 700;
+}
+
+.ab__agent-status {
+     margin-left: auto;
+     color: rgba(246, 228, 194, 0.5);
+}
+
+.ab__agent-body {
+     position: relative;
+}
+
+.ab__agent-line {
+     display: grid;
+     margin: 0;
+}
+
+.ab__agent-line>span {
+     grid-area: 1 / 1;
+}
+
+/* invisible copy keeps the bubble the same size while typing */
+.ab__agent-ghost {
+     visibility: hidden;
+}
+
+.ab__agent-line--a {
+     font: 700 clamp(16px, 1.4vw, 22px) / 1.3 var(--font-ui);
+     color: var(--ab-yellow);
+}
+
+.ab__agent-line--b {
+     margin-top: 6px;
+     font: 500 clamp(14px, 1.05vw, 17px) / 1.55 var(--font-ui);
+     color: #e9d8c0;
+}
+
+.ab__agent-typed.is-typing::after {
+     content: "";
+     display: inline-block;
+     width: 0.5em;
+     height: 1em;
+     margin-left: 2px;
+     vertical-align: -0.15em;
+     background: var(--ab-pink);
+     animation: ab-caret 0.8s steps(2) infinite;
+}
+
+/* "thinking" dots */
+.ab__agent-dots {
+     position: absolute;
+     left: 0;
+     top: 6px;
+     display: none;
+     gap: 5px;
+}
+
+.ab__agent.is-thinking .ab__agent-dots {
+     display: inline-flex;
+}
+
+.ab__agent-dots i {
+     width: 6px;
+     height: 6px;
+     border-radius: 50%;
+     background: var(--ab-pink);
+     animation: ab-dot 0.9s ease-in-out infinite;
+}
+
+.ab__agent-dots i:nth-child(2) {
+     animation-delay: 0.15s;
+}
+
+.ab__agent-dots i:nth-child(3) {
+     animation-delay: 0.3s;
+}
+
+.ab__agent-hint {
+     margin: 10px 0 0;
+     font: 500 9px/1 var(--ab-mono);
+     letter-spacing: 0.2em;
+     text-transform: uppercase;
+     color: rgba(246, 228, 194, 0.5);
+     opacity: 0;
+     transition: opacity 0.4s;
+}
+
+.ab__agent.is-done .ab__agent-hint {
+     opacity: 1;
+}
+
+.ab__agent-hint span {
+     display: inline-block;
+     margin-left: 6px;
+     color: var(--ab-yellow);
+     animation: ab-bob 1.6s ease-in-out infinite;
+}
+
+.ab__sr {
+     position: absolute;
+     width: 1px;
+     height: 1px;
+     overflow: hidden;
+     clip: rect(0 0 0 0);
+     white-space: nowrap;
+}
+
+@keyframes ab-caret {
+     50% {
+          opacity: 0;
+     }
+}
+
+@keyframes ab-dot {
+
+     0%,
+     100% {
+          transform: translateY(0);
+          opacity: 0.4;
+     }
+
+     50% {
+          transform: translateY(-4px);
+          opacity: 1;
+     }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 860px) {
+     .ab {
+          --orb: min(52vw, 28svh);
+     }
+
+     .ab__big {
+          font-size: clamp(34px, 11vw, 60px);
+     }
+
+     /* only the name above the portal, bubble below it */
+     .ab__ch--intro .ab__big--l {
+          display: none;
+     }
+
+     .ab__ch--intro .ab__big--r {
+          grid-row: 1;
+          align-self: end;
+          text-align: center;
+     }
+
+     .ab__agent {
+          top: calc(50% + var(--orb) / 2 + 3svh);
+          width: 90vw;
+          margin-left: -45vw;
+          padding: 10px 12px;
+     }
+
+     .ab__agent-line--b {
+          font-size: 13px;
+     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+     .ab__agent-dots i,
+     .ab__agent-typed.is-typing::after {
+          animation: none;
+     }
+}

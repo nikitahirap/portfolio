@@ -1,0 +1,125 @@
+.contact {
+  position: relative;
+  padding: 14svh 6vw 4svh;
+  background: radial-gradient(circle at 50% 120%, #e45a24 0%, #b8381a 30%, var(--bg-dark) 70%);
+  color: var(--cream);
+}
+
+.contact__inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contact__title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(46px, 7vw, 120px);
+  line-height: 1;
+  color: var(--yellow);
+  -webkit-text-stroke: 0.03em var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0.03em 0.04em 0 #e5531f, 0.06em 0.08em 0 #000;
+}
+
+.contact__title em {
+  font-family: var(--font-script);
+  font-weight: 900;
+  color: #fff6e0;
+}
+
+.contact__sub {
+  margin: 2svh 0 6svh;
+  text-align: center;
+  font: 500 clamp(15px, 1.1vw, 19px) / 1.5 var(--font-ui);
+  color: #ecd9be;
+}
+
+.contact__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.contact__full {
+  grid-column: 1 / -1;
+}
+
+.contact__form label {
+  display: grid;
+  gap: 8px;
+}
+
+.contact__form label span {
+  font: 800 12px / 1 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f6e4c2;
+}
+
+.contact__form input,
+.contact__form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #0a0605;
+  border-radius: 10px;
+  background: #f3ead2;
+  box-shadow: 4px 4px 0 #0a0605;
+  color: #1a0e08;
+  font: 500 16px / 1.4 var(--font-ui);
+  resize: vertical;
+}
+
+.contact__form input:focus,
+.contact__form textarea:focus {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.contact__actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.contact__send {
+  padding: 0 26px;
+  height: 52px;
+}
+
+.contact__send:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.contact__status {
+  margin: 0;
+  font: 700 15px / 1.4 var(--font-ui);
+}
+
+.contact__status.is-ok {
+  color: #a8ff9e;
+}
+
+.contact__status.is-error {
+  color: #ffd0c2;
+}
+
+.contact__foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12svh;
+  font: 700 12px / 1 var(--font-ui);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fde6c9;
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .contact__form {
+    grid-template-columns: 1fr;
+  }
+}

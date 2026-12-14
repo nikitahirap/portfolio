@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#3a2f8f"/><stop offset="1" stop-color="#120d33"/></radialGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9b2ff"/><stop offset="1" stop-color="#6d5cf0"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <g fill="url(#s)" stroke="#2a1f78" stroke-width="6">
+    <path d="M150 210l60-34 60 34-60 34z"/><path d="M150 210v26l60 34v-26z" fill="#4b3cc4"/><path d="M270 210v26l-60 34v-26z" fill="#5a4ad6"/>
+    <path d="M520 160l70-40 70 40-70 40z"/><path d="M520 160v30l70 40v-30z" fill="#4b3cc4"/><path d="M660 160v30l-70 40v-30z" fill="#5a4ad6"/>
+    <circle cx="300" cy="420" r="46"/><circle cx="560" cy="400" r="34"/>
+  </g>
+  <text x="400" y="320" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="64" fill="#efeaff">YOUR PROJECT</text>
+  <text x="400" y="370" text-anchor="middle" font-family="Arial" font-weight="700" font-size="24" fill="#b9b2ff" letter-spacing="6">REPLACE /screens/screen-1.svg</text>
+</svg>

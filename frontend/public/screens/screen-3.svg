@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3c7"/><stop offset="1" stop-color="#e2506f"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#b)"/>
+  <g fill="#fff4e8" stroke="#3a1230" stroke-width="6">
+    <rect x="110" y="120" width="580" height="360" rx="22"/>
+  </g>
+  <rect x="110" y="120" width="580" height="46" rx="22" fill="#3a1230"/>
+  <circle cx="146" cy="143" r="9" fill="#ff6b8a"/><circle cx="176" cy="143" r="9" fill="#ffd166"/><circle cx="206" cy="143" r="9" fill="#7ee081"/>
+  <text x="400" y="300" text-anchor="middle" font-family="Arial Black,Arial" font-size="58" fill="#3a1230">HELLO, WORLD</text>
+  <text x="400" y="360" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="26" fill="#e2506f">&lt;/&gt; npm run dev</text>
+  <text x="400" y="440" text-anchor="middle" font-family="Arial" font-weight="700" font-size="20" fill="#a33a58" letter-spacing="6">REPLACE /screens/screen-3.svg</text>
+</svg>

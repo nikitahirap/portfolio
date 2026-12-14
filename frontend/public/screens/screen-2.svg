@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#2fa24a"/>
+  <rect width="800" height="600" fill="none" stroke="#1d7a33" stroke-width="40"/>
+  <g transform="translate(400 300)">
+    <rect x="-250" y="-70" width="140" height="140" rx="34" fill="#f4fff2"/>
+    <text x="-180" y="28" text-anchor="middle" font-family="Arial Black,Arial" font-size="80" fill="#2fa24a">nh</text>
+    <text x="-80" y="22" font-family="Arial" font-weight="700" font-size="70" fill="#f4fff2">full stack</text>
+  </g>
+  <text x="400" y="520" text-anchor="middle" font-family="Arial" font-weight="700" font-size="22" fill="#d7ffd9" letter-spacing="6">REPLACE /screens/screen-2.svg</text>
+</svg>

@@ -1,0 +1,860 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#0a0507}
+/* ------------------------------------------------------------------
+   SKILLS — rotating gear (pink & black theme)
+   Same tokens as .work so the two sections match.
+------------------------------------------------------------------- */
+.skills {
+     --s-bg: #0a0507;
+     --s-ink: #fbe6f1;
+     --s-dim: #b5729a;
+     --s-line: rgba(232, 107, 176, 0.16);
+     --s-pink: #e86bb0;
+     --s-hot: #ff6fb5;
+     --s-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+     --s-sans: "Inter Tight", "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+     position: relative;
+     background: var(--s-bg);
+     color: var(--s-ink);
+}
+
+.skills__stage {
+     position: relative;
+     height: 100vh;
+     height: 100svh;
+     min-height: 640px;
+     overflow: hidden;
+     display: grid;
+     grid-template-columns: 1.05fr 1fr;
+     align-items: center;
+     padding: 0 clamp(60px, 7vw, 140px) 0 clamp(30px, 4vw, 80px);
+     background:
+          radial-gradient(ellipse 45% 55% at 30% 50%, rgba(232, 107, 176, 0.2), transparent 70%),
+          radial-gradient(ellipse 40% 40% at 90% 95%, rgba(232, 107, 176, 0.08), transparent 70%),
+          linear-gradient(135deg, #0b0507 0%, #140810 55%, #1d0a16 100%);
+}
+
+/* pixel grid */
+.skills__stage::before {
+     content: "";
+     position: absolute;
+     inset: 0;
+     pointer-events: none;
+     opacity: 0.5;
+     background-image:
+          linear-gradient(rgba(232, 107, 176, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(232, 107, 176, 0.035) 1px, transparent 1px);
+     background-size: 4px 4px;
+}
+
+/* frame */
+.skills__stage::after {
+     content: "";
+     position: absolute;
+     inset: clamp(14px, 2vw, 28px);
+     border: 1px solid var(--s-line);
+     border-radius: 18px;
+     pointer-events: none;
+}
+
+/* ---------- HUD ---------- */
+.skills__hud {
+     position: absolute;
+     top: clamp(22px, 2.8vw, 38px);
+     left: 50%;
+     transform: translateX(-50%);
+     z-index: 6;
+     display: flex;
+     gap: 6px;
+     font: 500 9px/1 var(--s-mono);
+     letter-spacing: 0.06em;
+     color: var(--s-dim);
+     white-space: nowrap;
+}
+
+.skills__hud span {
+     padding: 3px 7px;
+     border-radius: 3px;
+     background: rgba(232, 107, 176, 0.12);
+}
+
+.skills__hud b {
+     font-weight: 500;
+     font-variant-numeric: tabular-nums;
+     color: #ff9fd0;
+}
+
+/* ---------- giant outlined code ---------- */
+.skills__ghost {
+     position: absolute;
+     right: 4vw;
+     bottom: -0.12em;
+     z-index: 0;
+     margin: 0;
+     font: 800 clamp(120px, 22vw, 420px) / 0.9 var(--s-sans);
+     letter-spacing: -0.05em;
+     color: transparent;
+     -webkit-text-stroke: 1.5px rgba(232, 107, 176, 0.14);
+     pointer-events: none;
+}
+
+/* ---------- gear ---------- */
+.skills__gear-wrap {
+     position: relative;
+     z-index: 2;
+     display: grid;
+     justify-items: center;
+     gap: clamp(14px, 2vh, 24px);
+}
+
+.gear {
+     position: relative;
+     width: min(44vw, 72vh, 620px);
+     aspect-ratio: 1;
+     cursor: grab;
+     touch-action: none;
+     user-select: none;
+     -webkit-user-select: none;
+}
+
+.gear.is-dragging {
+     cursor: grabbing;
+}
+
+.gear svg {
+     position: absolute;
+     inset: 0;
+     width: 100%;
+     height: 100%;
+     overflow: visible;
+}
+
+.gear__ticks .tick {
+     stroke: rgba(232, 107, 176, 0.35);
+     stroke-width: 1.5;
+}
+
+.gear__ticks .tick--long {
+     stroke: rgba(255, 159, 208, 0.7);
+     stroke-width: 2;
+}
+
+.gear__track {
+     fill: none;
+     stroke: rgba(232, 107, 176, 0.2);
+     stroke-width: 1;
+}
+
+.gear__pointer {
+     fill: var(--s-hot);
+     filter: drop-shadow(0 0 6px var(--s-hot));
+}
+
+.gear__main {
+     transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1.15);
+     filter: drop-shadow(0 0 30px rgba(232, 107, 176, 0.25)) drop-shadow(0 30px 50px rgba(0, 0, 0, 0.6));
+}
+
+.gear.is-dragging .gear__main,
+.gear.is-dragging .gear__hub {
+     transition: none;
+}
+
+.gear__body {
+     stroke: var(--s-pink);
+     stroke-width: 2.5;
+     stroke-linejoin: round;
+}
+
+.gear__contour {
+     fill: none;
+     stroke: rgba(232, 107, 176, 0.38);
+     stroke-width: 1;
+}
+
+.gear__contour:first-of-type {
+     stroke: rgba(255, 159, 208, 0.6);
+     stroke-width: 1.5;
+}
+
+.gear__spoke {
+     stroke: rgba(232, 107, 176, 0.18);
+     stroke-width: 1;
+}
+
+.gear__tooth-hit {
+     fill: transparent;
+     cursor: pointer;
+     transition: fill 0.3s;
+}
+
+.gear__tooth:hover .gear__tooth-hit {
+     fill: rgba(232, 107, 176, 0.12);
+}
+
+.gear__label {
+     font: 700 15px/1 var(--s-mono);
+     text-anchor: middle;
+     dominant-baseline: middle;
+     fill: var(--s-dim);
+     pointer-events: none;
+     transition: fill 0.3s;
+}
+
+.gear__tooth.is-active .gear__tooth-hit {
+     fill: rgba(232, 107, 176, 0.22);
+}
+
+.gear__tooth.is-active .gear__label {
+     fill: #fff;
+     filter: drop-shadow(0 0 6px var(--s-hot));
+}
+
+.gear__hub {
+     inset: 31% !important;
+     width: 38% !important;
+     height: 38% !important;
+     transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1.15);
+}
+
+.gear__hub-body {
+     fill: #12060c;
+     stroke: var(--s-hot);
+     stroke-width: 2.5;
+     stroke-linejoin: round;
+     filter: drop-shadow(0 0 8px rgba(255, 111, 181, 0.5));
+}
+
+.gear__hub-ring {
+     fill: none;
+     stroke: rgba(232, 107, 176, 0.45);
+     stroke-width: 1;
+     stroke-dasharray: 3 5;
+}
+
+.gear__core {
+     position: absolute;
+     inset: 50% auto auto 50%;
+     transform: translate(-50%, -50%);
+     display: grid;
+     justify-items: center;
+     gap: 4px;
+     pointer-events: none;
+     text-align: center;
+}
+
+.gear__core span {
+     font: 600 clamp(9px, 0.7vw, 12px) / 1 var(--s-mono);
+     letter-spacing: 0.14em;
+     color: var(--s-dim);
+}
+
+.gear__core b {
+     font: 800 clamp(26px, 2.6vw, 46px) / 1 var(--s-sans);
+     letter-spacing: -0.04em;
+     background: linear-gradient(115deg, #ffd6e9 0%, #fff 25%, #ff69b4 50%, #ffe4f1 75%, #fff 100%);
+     background-size: 200% 200%;
+     -webkit-background-clip: text;
+     background-clip: text;
+     color: transparent;
+     animation: s-sheen 5s linear infinite;
+}
+
+/* prev / next */
+.skills__arrows {
+     display: flex;
+     gap: 8px;
+}
+
+.skills__arrows button {
+     width: 44px;
+     height: 44px;
+     border-radius: 50%;
+     border: 1px solid rgba(232, 107, 176, 0.4);
+     background: rgba(30, 10, 22, 0.6);
+     color: var(--s-ink);
+     font: 500 16px/1 var(--s-mono);
+     cursor: pointer;
+     transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.skills__arrows button:hover {
+     background: var(--s-pink);
+     color: #140810;
+     transform: translateY(-2px);
+}
+
+.skills__arrows button:focus-visible {
+     outline: 2px solid var(--s-hot);
+     outline-offset: 3px;
+}
+
+/* ---------- info panel ---------- */
+.skills__info {
+     position: relative;
+     z-index: 3;
+     max-width: 560px;
+}
+
+.skills__num {
+     margin: 0;
+     font: 500 clamp(11px, 0.85vw, 15px) / 1 var(--s-mono);
+     letter-spacing: 0.08em;
+     color: var(--s-dim);
+}
+
+.skills__num-a {
+     color: var(--s-pink);
+     font-weight: 700;
+}
+
+.skills__title {
+     margin: clamp(8px, 0.8vw, 14px) 0 0;
+     font: 700 clamp(36px, 4vw, 76px) / 1.02 var(--s-sans);
+     letter-spacing: -0.035em;
+     color: var(--s-ink);
+     animation: s-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.skills__chips {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 8px;
+     margin: clamp(18px, 2vw, 32px) 0 0;
+     padding: 0;
+     list-style: none;
+}
+
+.skill-chip {
+     padding: 8px 14px 7px;
+     border-radius: 99px;
+     background: rgba(30, 10, 22, 0.65);
+     border: 1px solid rgba(232, 107, 176, 0.38);
+     backdrop-filter: blur(6px);
+     font: 600 clamp(11px, 0.8vw, 14px) / 1.1 var(--s-sans);
+     letter-spacing: 0.02em;
+     color: #ffcfe6;
+     animation: s-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+     animation-delay: calc(var(--i) * 45ms + 120ms);
+     transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.skill-chip:hover {
+     background: var(--s-pink);
+     border-color: var(--s-pink);
+     color: #140810;
+}
+
+/* ---------- right rail ---------- */
+.srail {
+     position: absolute;
+     z-index: 6;
+     right: clamp(22px, 2.6vw, 44px);
+     top: 50%;
+     transform: translateY(-50%);
+     display: flex;
+     flex-direction: column;
+     align-items: flex-end;
+     gap: 4px;
+     padding-right: 14px;
+}
+
+.srail__track {
+     position: absolute;
+     right: 0;
+     top: 6px;
+     bottom: 6px;
+     width: 2px;
+     border-radius: 2px;
+     background: var(--s-line);
+     overflow: hidden;
+}
+
+.srail__fill {
+     width: 100%;
+     height: 100%;
+     background: var(--s-pink);
+     transform-origin: top;
+     transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.srail__item {
+     display: flex;
+     flex-direction: row-reverse;
+     align-items: center;
+     gap: 8px;
+     padding: 4px 0;
+     border: 0;
+     background: none;
+     font: 500 10px/1 var(--s-mono);
+     color: var(--s-dim);
+     opacity: 0.55;
+     cursor: pointer;
+     transition: opacity 0.3s, color 0.3s;
+}
+
+.srail__name {
+     max-width: 0;
+     overflow: hidden;
+     white-space: nowrap;
+     font: 600 11px/1 var(--s-sans);
+     transition: max-width 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.srail__item:hover,
+.srail__item:focus-visible,
+.srail__item.is-active {
+     opacity: 1;
+     color: var(--s-pink);
+}
+
+.srail__item:focus-visible {
+     outline: 2px solid var(--s-pink);
+     outline-offset: 3px;
+     border-radius: 3px;
+}
+
+.srail__item.is-active .srail__name,
+.srail__item:hover .srail__name,
+.srail__item:focus-visible .srail__name {
+     max-width: 160px;
+}
+
+.skills__hint {
+     position: absolute;
+     z-index: 6;
+     left: 50%;
+     bottom: clamp(26px, 4vh, 44px);
+     margin: 0;
+     transform: translateX(-50%);
+     font: 500 10px/1 var(--s-mono);
+     letter-spacing: 0.16em;
+     text-transform: uppercase;
+     color: var(--s-dim);
+     pointer-events: none;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes s-sheen {
+     to {
+          background-position: 200% 50%;
+     }
+}
+
+@keyframes s-rise {
+     from {
+          opacity: 0;
+          transform: translateY(0.4em);
+          filter: blur(6px);
+     }
+}
+
+@keyframes s-pop {
+     from {
+          opacity: 0;
+          transform: translateY(10px) scale(0.85);
+     }
+}
+
+/* ---------- tablet / mobile ---------- */
+@media (max-width: 900px) {
+     .skills__stage {
+          height: auto;
+          min-height: 100svh;
+          grid-template-columns: 1fr;
+          align-content: start;
+          gap: 28px;
+          padding: 90px 24px 70px;
+     }
+
+     .gear {
+          width: min(82vw, 440px);
+     }
+
+     .skills__info {
+          max-width: none;
+          text-align: center;
+     }
+
+     .skills__chips {
+          justify-content: center;
+     }
+
+     .skills__title {
+          font-size: clamp(32px, 9vw, 52px);
+     }
+
+     .srail,
+     .skills__hint {
+          display: none;
+     }
+
+     .skills__ghost {
+          font-size: 40vw;
+     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+     .gear__main,
+     .gear__hub,
+     .srail__fill {
+          transition: none;
+     }
+
+     .gear__core b,
+     .skills__title,
+     .skill-chip {
+          animation: none;
+     }
+}
+</style></head><body><div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script><script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script><script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const { useCallback, useEffect, useMemo, useRef, useState } = React;
+/* ------------------------------------------------------------------
+   SKILLS — rotating gear (pink & black theme)
+   Each category sits on a gear tooth. Click a tooth, use the rail,
+   the arrows / keyboard, or drag the gear to turn it.
+   import './skills.css'
+------------------------------------------------------------------- */
+
+const SKILLS = [
+  { code: 'LANG', name: 'Languages', items: ['Python', 'JavaScript (ES6+)', 'TypeScript', 'PHP', 'SQL'] },
+  {
+    code: 'BACK',
+    name: 'Backend',
+    items: ['Python (Flask)', 'Node.js', 'Express.js', 'REST APIs', 'JWT Authentication', 'Role-Based Access Control'],
+  },
+  {
+    code: 'FRNT',
+    name: 'Frontend',
+    items: [
+      'React.js', 'Next.js', 'Angular', 'Electron', 'HTML5', 'CSS3',
+      'Tailwind CSS', 'React Router', 'Vite', 'GSAP', 'Zustand',
+    ],
+  },
+  { code: 'DATA', name: 'Databases', items: ['MongoDB', 'MongoDB Atlas', 'PostgreSQL', 'MySQL'] },
+  {
+    code: 'INTG',
+    name: 'Integrations',
+    items: ['Razorpay', 'Nodemailer', 'OTP Authentication', 'Meta / WhatsApp API', 'WhatsApp Campaigns', 'Axios'],
+  },
+  {
+    code: 'AI',
+    name: 'AI / LLM',
+    items: [
+      'AI Agents', 'Local LLMs', 'Ollama', 'Qwen', 'Llama',
+      'Tool Calling', 'Prompt Engineering', 'Agent Memory', 'Zod',
+    ],
+  },
+  {
+    code: 'MKTG',
+    name: 'Digital Marketing',
+    items: ['Google Ads', 'Meta Ads (Facebook & Instagram)', 'Audience & Keyword Targeting', 'Budget Management'],
+  },
+  {
+    code: 'ECOM',
+    name: 'E-commerce Ops',
+    items: ['Shiprocket', 'Shipway', 'Order Fulfilment & Shipping'],
+  },
+  {
+    code: 'TOOL',
+    name: 'Tools & Deployment',
+    items: ['Git', 'GitHub', 'Postman', 'Docker', 'Hostinger', 'Vercel', 'Render', 'Netlify', 'AWS', 'Selenium'],
+  },
+]
+
+const N = SKILLS.length
+const STEP = 360 / N // degrees between categories
+const POINTER = 0 // active tooth points right (3 o'clock), toward the info panel
+
+/* gear outline: `teeth` trapezoid teeth around the circle */
+function gearPath(teeth, rOut, rIn, cx = 0, cy = 0) {
+  const pts = []
+  const seg = (Math.PI * 2) / teeth
+  for (let i = 0; i < teeth; i++) {
+    const a = i * seg - seg / 2
+    const base = seg * 0.18 // root half-gap
+    const tip = seg * 0.12 // tip shoulder
+    const angs = [
+      [a + base, rIn],
+      [a + base + tip, rOut],
+      [a + seg - base - tip, rOut],
+      [a + seg - base, rIn],
+    ]
+    angs.forEach(([ang, r]) => pts.push([cx + Math.cos(ang) * r, cy + Math.sin(ang) * r]))
+  }
+  return 'M' + pts.map((p) => p.map((n) => n.toFixed(2)).join(' ')).join(' L') + ' Z'
+}
+
+const pad = (n) => String(n).padStart(2, '0')
+
+function Skills() {
+  const [active, setActive] = useState(0)
+  const [rot, setRot] = useState(POINTER) // cumulative gear rotation (deg)
+  const [dragging, setDragging] = useState(false)
+  const gearRef = useRef(null)
+  const drag = useRef(null)
+
+  // tooth i sits at angle i*STEP inside the gear; we need rot + i*STEP ≡ POINTER
+  const goTo = useCallback((i) => {
+    const idx = ((i % N) + N) % N
+    setActive(idx)
+    setRot((prev) => {
+      const target = POINTER - idx * STEP
+      let diff = (target - prev) % 360
+      if (diff > 180) diff -= 360
+      if (diff < -180) diff += 360
+      return prev + diff // shortest way round
+    })
+  }, [])
+
+  const next = () => goTo(active + 1)
+  const prev = () => goTo(active - 1)
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (!gearRef.current) return
+      const r = gearRef.current.closest('.skills__stage').getBoundingClientRect()
+      if (r.bottom < 0 || r.top > innerHeight) return // only when on screen
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(active + 1)
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(active - 1)
+    }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [active, goTo])
+
+  /* ---------- drag to spin ---------- */
+  const angleAt = (e) => {
+    const r = gearRef.current.getBoundingClientRect()
+    return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI
+  }
+
+  const onDown = (e) => {
+    if (e.target.closest('.gear__tooth-hit')) return // let clicks on teeth through
+    e.currentTarget.setPointerCapture(e.pointerId)
+    drag.current = { start: angleAt(e), rot0: rot }
+    setDragging(true)
+  }
+
+  const onMove = (e) => {
+    if (!drag.current) return
+    let d = angleAt(e) - drag.current.start
+    if (d > 180) d -= 360
+    if (d < -180) d += 360
+    const r = drag.current.rot0 + d
+    drag.current.start = angleAt(e)
+    drag.current.rot0 = r
+    setRot(r)
+    const idx = Math.round((POINTER - r) / STEP)
+    setActive(((idx % N) + N) % N)
+  }
+
+  const onUp = () => {
+    if (!drag.current) return
+    drag.current = null
+    setDragging(false)
+    const idx = Math.round((POINTER - rot) / STEP)
+    setActive(((idx % N) + N) % N)
+    setRot(POINTER - idx * STEP) // snap
+  }
+
+  /* ---------- static svg geometry ---------- */
+  const geo = useMemo(
+    () => ({
+      outer: gearPath(N * 2, 200, 176),
+      inner: gearPath(12, 78, 66),
+      ticks: Array.from({ length: 120 }, (_, i) => i),
+    }),
+    []
+  )
+
+  const cat = SKILLS[active]
+
+  return (
+    <section className="skills" id="skills" aria-label="Skills">
+      <div className="skills__stage">
+        {/* top status bar */}
+        <div className="skills__hud" aria-hidden="true">
+          <span>SKILLS</span>
+          <span>
+            SYS <b>{pad(active + 1)}</b>/{pad(N)}
+          </span>
+          <span>
+            MODULES <b>{SKILLS.reduce((t, c) => t + c.items.length, 0)}</b>
+          </span>
+        </div>
+
+        <p className="skills__ghost" aria-hidden="true">
+          {cat.code}
+        </p>
+
+        {/* ---------- the gear ---------- */}
+        <div className="skills__gear-wrap">
+          <div
+            ref={gearRef}
+            className={`gear${dragging ? ' is-dragging' : ''}`}
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={onUp}
+          >
+            {/* fixed tick ring + pointer (does not rotate) */}
+            <svg className="gear__ticks" viewBox="-260 -260 520 520" aria-hidden="true">
+              {geo.ticks.map((i) => {
+                const a = (i * 3 * Math.PI) / 180
+                const long = i % 10 === 0
+                const r1 = 236
+                const r2 = long ? 252 : 244
+                return (
+                  <line
+                    key={i}
+                    x1={Math.cos(a) * r1}
+                    y1={Math.sin(a) * r1}
+                    x2={Math.cos(a) * r2}
+                    y2={Math.sin(a) * r2}
+                    className={long ? 'tick tick--long' : 'tick'}
+                  />
+                )
+              })}
+              <circle r="226" className="gear__track" />
+              <path d="M 258 0 L 272 -10 L 272 10 Z" className="gear__pointer" />
+            </svg>
+
+            {/* rotating big gear */}
+            <svg
+              className="gear__main"
+              viewBox="-260 -260 520 520"
+              style={{ transform: `rotate(${rot}deg)` }}
+            >
+              <defs>
+                <radialGradient id="gearFill" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stopColor="#3a1228" />
+                  <stop offset="70%" stopColor="#170810" />
+                  <stop offset="100%" stopColor="#0b0407" />
+                </radialGradient>
+              </defs>
+
+              <path d={geo.outer} className="gear__body" fill="url(#gearFill)" />
+
+              {/* concentric pink contour lines */}
+              {[160, 146, 132, 118, 104].map((r) => (
+                <circle key={r} r={r} className="gear__contour" />
+              ))}
+
+              {/* spokes */}
+              {Array.from({ length: 6 }, (_, i) => (
+                <line
+                  key={i}
+                  x1="0"
+                  y1="0"
+                  x2={Math.cos((i * Math.PI) / 3) * 170}
+                  y2={Math.sin((i * Math.PI) / 3) * 170}
+                  className="gear__spoke"
+                />
+              ))}
+
+              {/* category labels on teeth */}
+              {SKILLS.map((c, i) => {
+                const deg = i * STEP
+                return (
+                  <g
+                    key={c.code}
+                    transform={`rotate(${deg})`}
+                    className={`gear__tooth${i === active ? ' is-active' : ''}`}
+                  >
+                    <rect
+                      className="gear__tooth-hit"
+                      x="150"
+                      y="-22"
+                      width="60"
+                      height="44"
+                      rx="6"
+                      onClick={() => goTo(i)}
+                      role="button"
+                      tabIndex={-1}
+                      aria-label={c.name}
+                    />
+                    <text x="180" y="4" className="gear__label">
+                      {pad(i + 1)}
+                    </text>
+                  </g>
+                )
+              })}
+            </svg>
+
+            {/* counter-rotating hub gear */}
+            <svg
+              className="gear__hub"
+              viewBox="-100 -100 200 200"
+              style={{ transform: `rotate(${-rot * 2.6}deg)` }}
+              aria-hidden="true"
+            >
+              <path d={geo.inner} className="gear__hub-body" />
+              <circle r="40" className="gear__hub-ring" />
+            </svg>
+
+            {/* hub readout (does not rotate) */}
+            <div className="gear__core">
+              <span>{cat.code}</span>
+              <b>{pad(cat.items.length)}</b>
+            </div>
+          </div>
+
+          <div className="skills__arrows">
+            <button type="button" onClick={prev} aria-label="Previous category">
+              ←
+            </button>
+            <button type="button" onClick={next} aria-label="Next category">
+              →
+            </button>
+          </div>
+        </div>
+
+        {/* ---------- active category ---------- */}
+        <div className="skills__info" aria-live="polite">
+          <p className="skills__num">
+            <span className="skills__num-a">{pad(active + 1)}</span> / {pad(N)} — {cat.code}
+          </p>
+          <h2 className="skills__title" key={`t${active}`}>
+            {cat.name}
+          </h2>
+          <ul className="skills__chips" key={`c${active}`}>
+            {cat.items.map((s, i) => (
+              <li className="skill-chip" key={s} style={{ '--i': i }}>
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* ---------- right rail ---------- */}
+        <nav className="srail" aria-label="Skill categories">
+          <div className="srail__track">
+            <div className="srail__fill" style={{ transform: `scaleY(${(active + 1) / N})` }} />
+          </div>
+          {SKILLS.map((c, i) => (
+            <button
+              key={c.code}
+              type="button"
+              className={`srail__item${i === active ? ' is-active' : ''}`}
+              onClick={() => goTo(i)}
+              aria-current={i === active ? 'true' : undefined}
+            >
+              {pad(i + 1)}
+              <span className="srail__name">{c.name}</span>
+            </button>
+          ))}
+        </nav>
+
+        <p className="skills__hint" aria-hidden="true">
+          Drag the gear · ← → to turn
+        </p>
+      </div>
+    </section>
+  )
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<Skills/>);
+</script></body></html>

@@ -1,0 +1,403 @@
+/* =========================================================
+   NEWS BROADCAST  (a slide inside the RetroTV)
+   Sizes use cqw / cqh = % of the TV screen (container)
+========================================================= */
+.news {
+     position: absolute;
+     inset: 0;
+     overflow: hidden;
+     font-family: var(--font-ui);
+     color: #fff;
+     background: radial-gradient(ellipse at 35% 30%, #3a2a78 0%, #1c1546 55%, #0f0b2a 100%);
+}
+
+/* ---------- studio background ---------- */
+.news__studio {
+     position: absolute;
+     inset: 0;
+     background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 0.3cqw, transparent 0.3cqw 9cqw);
+}
+
+.news__globe {
+     position: absolute;
+     left: 18cqw;
+     top: 10cqh;
+     width: 42cqh;
+     height: 42cqh;
+     border-radius: 50%;
+     border: 0.5cqh solid rgba(120, 200, 255, 0.35);
+     background:
+          repeating-linear-gradient(0deg, transparent 0 6cqh, rgba(120, 200, 255, 0.22) 6cqh 6.5cqh),
+          repeating-linear-gradient(90deg, transparent 0 6cqh, rgba(120, 200, 255, 0.22) 6cqh 6.5cqh),
+          radial-gradient(circle, rgba(80, 150, 255, 0.35), transparent 70%);
+     animation: news-spin 14s linear infinite;
+}
+
+.news__beam {
+     position: absolute;
+     top: -10cqh;
+     width: 30cqw;
+     height: 80cqh;
+     background: linear-gradient(180deg, rgba(255, 120, 190, 0.35), transparent);
+     filter: blur(1.4cqh);
+}
+
+.news__beam--l {
+     left: -6cqw;
+     transform: rotate(-18deg);
+}
+
+.news__beam--r {
+     right: -6cqw;
+     transform: rotate(18deg);
+}
+
+/* ---------- top bar ---------- */
+.news__top {
+     position: absolute;
+     top: 6cqh;
+     left: 12cqw;
+     right: 12cqw;
+     display: flex;
+     align-items: center;
+     gap: 2cqw;
+     font-weight: 800;
+     font-size: 4.2cqh;
+     letter-spacing: 0.06em;
+}
+
+.news__live {
+     display: inline-flex;
+     align-items: center;
+     gap: 1cqw;
+     padding: 0.6cqh 1.6cqw;
+     border-radius: 0.6cqh;
+     background: #e8132f;
+}
+
+.news__live i {
+     width: 2cqh;
+     height: 2cqh;
+     border-radius: 50%;
+     background: #fff;
+     animation: news-blink 1s steps(2) infinite;
+}
+
+.news__channel {
+     opacity: 0.9;
+}
+
+/* ---------- sound button ---------- */
+.news__sound {
+     position: absolute;
+     z-index: 3;
+     top: 5.4cqh;
+     right: 11cqw;
+     padding: 0.8cqh 1.8cqw;
+     border: 0.4cqh solid #fff;
+     border-radius: 99px;
+     font: 900 3.2cqh/1 var(--font-ui);
+     letter-spacing: 0.05em;
+     color: #fff;
+     background: rgba(232, 19, 47, 0.9);
+     cursor: pointer;
+     animation: news-pulse 0.9s ease-in-out infinite alternate;
+}
+
+.news__sound:hover {
+     background: #ff3352;
+}
+
+/* ---------- anchor + desk ---------- */
+.news__anchor {
+     position: absolute;
+     left: 9cqw;
+     bottom: 32cqh;
+     width: 40cqw;
+     height: 54cqh;
+}
+
+.anchor {
+     width: 100%;
+     height: 100%;
+     overflow: visible;
+}
+
+.anchor__mouth {
+     transform-box: fill-box;
+     transform-origin: center;
+     transform: scaleY(0.35);
+}
+
+.is-talking .anchor__mouth {
+     animation: news-talk 0.16s ease-in-out infinite alternate;
+}
+
+.anchor__eyes {
+     transform-box: fill-box;
+     transform-origin: center;
+     animation: news-eyes 4.2s infinite;
+}
+
+.news__desk {
+     position: absolute;
+     left: 4cqw;
+     width: 54cqw;
+     bottom: 27cqh;
+     height: 8cqh;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     border-radius: 1cqh 1cqh 0 0;
+     background: linear-gradient(180deg, #f4f2ff 0%, #b9b3e0 100%);
+     box-shadow: 0 1cqh 2cqh rgba(0, 0, 0, 0.45);
+     color: #1c1546;
+     font-weight: 900;
+     font-size: 3.6cqh;
+     letter-spacing: 0.12em;
+}
+
+/* ---------- wanted poster ---------- */
+.news__poster {
+     position: absolute;
+     right: 10cqw;
+     top: 15cqh;
+     width: 29cqw;
+     padding: 1.6cqh 1.8cqw 2cqh;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 0.8cqh;
+     color: #3e2a14;
+     text-align: center;
+     background: #f1dfb4;
+     border: 0.5cqh solid #b8935a;
+     box-shadow: 0 1.4cqh 2.6cqh rgba(0, 0, 0, 0.55);
+     transform: rotate(4deg);
+     animation: news-sway 3.4s ease-in-out infinite alternate;
+}
+
+.news__wanted {
+     font-family: var(--font-title);
+     font-size: 8cqh;
+     line-height: 1;
+     color: #a8141f;
+     letter-spacing: 0.02em;
+}
+
+.news__photo {
+     width: 58%;
+     aspect-ratio: 1;
+     border: 0.4cqh solid #3e2a14;
+     overflow: hidden;
+     background: #d9c8a4;
+     filter: sepia(0.35) contrast(1.05);
+}
+
+.news__photo img,
+.news__sil {
+     display: block;
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+}
+
+.news__pname {
+     font-family: var(--font-title);
+     font-size: 4.4cqh;
+     line-height: 1;
+}
+
+.news__crime {
+     font-weight: 800;
+     font-size: 2.4cqh;
+     line-height: 1.15;
+}
+
+.news__reward {
+     margin-top: 0.4cqh;
+     padding: 0.5cqh 1.2cqw;
+     font-weight: 900;
+     font-size: 2.6cqh;
+     color: #fff;
+     background: #a8141f;
+}
+
+/* ---------- lower third ---------- */
+.news__lower {
+     position: absolute;
+     left: 7cqw;
+     right: 7cqw;
+     bottom: 12cqh;
+     display: grid;
+     grid-template-columns: auto 1fr;
+     grid-template-rows: auto auto;
+     box-shadow: 0 1cqh 2cqh rgba(0, 0, 0, 0.5);
+}
+
+.news__tag {
+     grid-row: 1 / span 2;
+     display: flex;
+     align-items: center;
+     padding: 0 2.4cqw;
+     font-family: var(--font-title);
+     font-size: 4.4cqh;
+     line-height: 1;
+     text-align: center;
+     width: 16cqw;
+     background: #e8132f;
+     animation: news-flash 1.2s steps(2) infinite;
+}
+
+.news__head {
+     padding: 1cqh 2cqw;
+     font-family: var(--font-title);
+     font-size: 4.6cqh;
+     line-height: 1.05;
+     color: #1c1546;
+     background: #ffd24a;
+     white-space: nowrap;
+     overflow: hidden;
+     text-overflow: ellipsis;
+}
+
+.news__caps {
+     position: relative;
+     height: 7.4cqh;
+     background: #fff;
+}
+
+.news__cap {
+     position: absolute;
+     inset: 0;
+     display: flex;
+     align-items: center;
+     padding: 0 2cqw;
+     font-weight: 800;
+     font-size: 3.7cqh;
+     color: #1c1546;
+     white-space: nowrap;
+     overflow: hidden;
+}
+
+/* ---------- ticker ---------- */
+.news__ticker {
+     position: absolute;
+     left: 0;
+     right: 0;
+     bottom: 3.5cqh;
+     height: 7cqh;
+     display: flex;
+     align-items: center;
+     background: #0b0820;
+     border-top: 0.4cqh solid #e8132f;
+}
+
+.news__crawl {
+     flex: 1;
+     display: flex;
+     overflow: hidden;
+     white-space: nowrap;
+     font-weight: 800;
+     font-size: 3.4cqh;
+     letter-spacing: 0.04em;
+     color: #ffd24a;
+}
+
+.news__crawl span {
+     flex: none;
+     padding-right: 6cqw;
+     animation: news-crawl 16s linear infinite;
+}
+
+.news__contact {
+     flex: none;
+     margin-right: 9cqw;
+     padding: 0.8cqh 1.8cqw;
+     border-radius: 0.8cqh;
+     font-weight: 900;
+     font-size: 3.2cqh;
+     letter-spacing: 0.06em;
+     color: #fff;
+     text-decoration: none;
+     background: #e8132f;
+     cursor: pointer;
+     animation: news-pulse 1s ease-in-out infinite alternate;
+}
+
+.news__contact:hover {
+     background: #ff3352;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes news-talk {
+     from {
+          transform: scaleY(0.3);
+     }
+
+     to {
+          transform: scaleY(1.25);
+     }
+}
+
+@keyframes news-eyes {
+
+     0%,
+     94%,
+     100% {
+          transform: scaleY(1);
+     }
+
+     97% {
+          transform: scaleY(0.1);
+     }
+}
+
+@keyframes news-blink {
+     to {
+          opacity: 0.2;
+     }
+}
+
+@keyframes news-flash {
+     to {
+          background: #b30d24;
+     }
+}
+
+@keyframes news-crawl {
+     from {
+          transform: translateX(0);
+     }
+
+     to {
+          transform: translateX(-100%);
+     }
+}
+
+@keyframes news-sway {
+     to {
+          transform: rotate(1.5deg) translateY(-0.8cqh);
+     }
+}
+
+@keyframes news-spin {
+     to {
+          background-position: 6.5cqh 0, 0 0, 0 0;
+     }
+}
+
+@keyframes news-pulse {
+     to {
+          transform: scale(1.06);
+          box-shadow: 0 0 2cqh rgba(255, 60, 90, 0.8);
+     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+     .news *,
+     .news {
+          animation: none !important;
+     }
+}

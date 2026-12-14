@@ -1,0 +1,30 @@
+/* video fills the screen */
+.tv__slide video {
+     display: block;
+     width: 100%;
+     height: 100%;
+}
+
+/* "tap for sound" pill */
+.tv__sound {
+     position: absolute;
+     z-index: 8;
+     top: 6%;
+     right: 6%;
+     padding: 6px 12px;
+     border: 2px solid #fff;
+     border-radius: 99px;
+     font: 900 11px/1 var(--font-ui, Arial, sans-serif);
+     letter-spacing: 0.05em;
+     color: #fff;
+     background: rgba(232, 107, 176, 0.92);
+     cursor: pointer;
+     animation: tv-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes tv-pulse {
+     to {
+          transform: scale(1.06);
+          box-shadow: 0 0 14px rgba(255, 111, 181, 0.8);
+     }
+}
